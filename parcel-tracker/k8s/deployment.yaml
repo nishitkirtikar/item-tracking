@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parcel-tracker
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: parcel-tracker
+  template:
+    metadata:
+      labels:
+        app: parcel-tracker
+    spec:
+      containers:
+      - name: parcel-tracker
+        image: parcel-tracker:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000
+        env:
+        - name: FLASK_ENV
+          value: "production"

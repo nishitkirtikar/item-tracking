@@ -23,14 +23,6 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: ./parcel-tracker
+          dockerfile: ./parcel-tracker/Dockerfile
           push: true
           tags: nishkirt/parcel-tracker:latest
-
-      - name: Install kubectl
-        uses: azure/setup-kubectl@v3
-
-      - name: Deploy to Kubernetes
-        run: |
-          kubectl apply -f k8s/deployment.yaml
-          kubectl apply -f k8s/service.yaml
-          kubectl rollout status deployment/parcel-tracker

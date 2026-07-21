@@ -1,0 +1,23 @@
+replicaCount: 3
+
+image:
+  repository: nishkirt/parcel-tracker
+  tag: latest
+  pullPolicy: Always
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 5000
+
+monitoring:
+  enabled: true
+  interval: 15s
+
+resources:
+  requests:
+    memory: "64Mi"
+    cpu: "100m"
+  limits:
+    memory: "128Mi"
+    cpu: "200m"

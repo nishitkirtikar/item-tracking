@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: parcel-tracker
-        image: parcel-tracker:v1
+        image: parcel-tracker:v2
         imagePullPolicy: Never
         ports:
         - containerPort: 5000
